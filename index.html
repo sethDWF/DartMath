@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DartMath - Mental Math Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1 class="site-title">DARTS MATH</h1>
+    </header>
+
+    <main class="game-layout">
+        <section class="dartboard-panel">
+            <div id="dartboard-container"></div>
+        </section>
+
+        <section class="chalkboard">
+            <h2 class="chalk-title">SCOREBOARD</h2>
+
+            <!-- Start Screen -->
+            <div id="start-screen" class="chalk-section">
+                <p class="chalk-text">Practice your darts math!</p>
+                <button id="new-game-btn" class="chalk-btn">New Game</button>
+            </div>
+
+            <!-- Mode Selection -->
+            <div id="mode-screen" class="chalk-section hidden">
+                <p class="chalk-text">Choose your game:</p>
+                <div class="mode-buttons">
+                    <button class="chalk-btn mode-btn" data-mode="301">301</button>
+                    <button class="chalk-btn mode-btn" data-mode="501">501</button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="chalk-section hidden">
+                <div class="score-display">
+                    <div class="score-row">
+                        <span class="chalk-label">Game:</span>
+                        <span id="game-mode" class="chalk-value">501</span>
+                    </div>
+                    <div class="score-row current-score-row">
+                        <span class="chalk-label">Score:</span>
+                        <span id="current-score" class="chalk-value big-score">501</span>
+                    </div>
+                </div>
+
+                <div class="difficulty-section">
+                    <label class="chalk-label" for="difficulty-slider">Avg Score Range:</label>
+                    <div class="slider-row">
+                        <input type="range" id="difficulty-slider" class="chalk-slider" min="0" max="9" step="1" value="4">
+                        <span id="difficulty-label" class="chalk-value difficulty-value">40s-50s</span>
+                    </div>
+                </div>
+
+                <div id="throw-display" class="throw-display hidden">
+                    <div class="dart-scores">
+                        <span class="dart-score" id="dart-score-0">?</span>
+                        <span class="dart-score" id="dart-score-1">?</span>
+                        <span class="dart-score" id="dart-score-2">?</span>
+                    </div>
+                    <div class="throw-total">
+                        <span class="chalk-label">Total:</span>
+                        <span id="throw-total" class="chalk-value throw-value">0</span>
+                    </div>
+                </div>
+
+                <div id="answer-section" class="answer-section hidden">
+                    <label class="chalk-label" for="answer-input">New score?</label>
+                    <input type="number" id="answer-input" class="chalk-input" autocomplete="off">
+                    <button id="submit-btn" class="chalk-btn submit-btn">Submit</button>
+                </div>
+
+                <div id="result-section" class="result-section hidden">
+                    <p id="result-message" class="result-message"></p>
+                    <p id="correct-answer" class="correct-answer"></p>
+                    <button id="next-round-btn" class="chalk-btn">Next Round</button>
+                </div>
+
+                <div id="rounds-list" class="rounds-list"></div>
+
+                <div class="stats-row">
+                    <span class="chalk-label">Round:</span>
+                    <span id="round-number" class="chalk-value">0</span>
+                    <span class="chalk-label stat-sep">Correct:</span>
+                    <span id="correct-count" class="chalk-value correct-text">0</span>
+                    <span class="chalk-label stat-sep">/</span>
+                    <span id="total-count" class="chalk-value">0</span>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameover-screen" class="chalk-section hidden">
+                <h3 class="chalk-subtitle">Game Over!</h3>
+                <p id="final-stats" class="chalk-text"></p>
+                <button id="play-again-btn" class="chalk-btn">Play Again</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/dartboard.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
